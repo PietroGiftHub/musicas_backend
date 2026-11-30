@@ -1,6 +1,6 @@
 // dudabell :) s2s2s2s2 <3<3
 
-import express, { request, response } from "express"
+import express from "express"
 import cors from "cors"
 import mysql2 from "mysql2"
 import "dotenv/config"
@@ -63,7 +63,7 @@ app.delete("/apagar/:id", (request, response) => {
     })
 })
 
-app.get("/musicas/id", (request, response) => {
+app.get("/musica/:id", (request, response) => {
     const { id } = request.params
 
     const comandoSelect = "SELECT * FROM musicas_pietro WHERE id = ?"
