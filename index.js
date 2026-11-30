@@ -7,16 +7,15 @@ import "dotenv/config"
 
 const app = express()
 
-app.use(express.json())
-app.use(cors())
-
-
 const sql = mysql2.createPool({
     host: process.env.HOST_BANCO,
     user: process.env.USUARIO_BANCO,
     password: process.env.SENHA_BANCO,
     database: process.env.NOME_BANCO
 })
+
+app.use(express.json())
+app.use(cors())
 
 app.get("/", (request, response) => {
     const comandoSelect = "SELECT * FROM musicas_pietro"
